@@ -1,0 +1,5 @@
+#typed-text {
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+}

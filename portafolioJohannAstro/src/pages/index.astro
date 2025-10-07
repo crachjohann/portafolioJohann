@@ -1,0 +1,106 @@
+---
+import BaseLayout from "../layouts/Layout.astro";
+import "../styles/estilos.css";
+---
+
+<body>
+
+  <!-- ======= NAVBAR ======= -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">🌐 Johann De La Torre</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobremi.html">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="Proyectos.html">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="Contactos.html">Contacto</a></li>
+        </ul>
+        <a href="contact.html" class="btn btn-primary ms-3">Contáctame</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======= HERO ======= -->
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Texto -->
+        <div class="col-md-6">
+          <h1 class="fw-bold display-5">
+            <span id="typed-text"></span><span id="typed-name" class="text-primary"></span>
+          </h1>
+          <p class="lead text-muted mt-3">
+            Soy estudiante de <strong>Ingeniería de Sistemas</strong>, apasionado por la tecnología, 
+            el desarrollo web y las soluciones digitales. Me gusta crear proyectos elegantes, funcionales 
+            y con impacto real.   
+          </p>
+          <p class="text-muted">
+            Siempre estoy en búsqueda de nuevos retos que me permitan crecer como profesional y 
+            aportar valor a las personas mediante la innovación.
+          </p>
+          <a href="projects.html" class="btn btn-outline-primary me-2">Ver Portafolio</a>
+          <a href="contact.html" class="btn btn-primary">Hablemos</a>
+        </div>
+        <!-- Imagen -->
+        <div class="col-md-6 text-center fade-in-up">
+          <img src="img/perfil.jpeg" class="img-fluid" alt="Foto de Johan De La Torre" style="max-width: 300px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+    <footer class="bg-light text-center py-3 shadow-sm border-top mt-5">
+    <p class="mb-2 fw-semibold">
+      © 2025 ·Creado por Johann De La Torre · Ingeniería de Sistemas
+    </p>
+    <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap">
+      <a href="#" class="text-primary text-decoration-none d-flex align-items-center gap-1">
+        <i class="bi bi-facebook fs-4"></i> <span>Facebook</span>
+      </a>
+      <a href="#" class="text-dark text-decoration-none d-flex align-items-center gap-1">
+        <i class="bi bi-tiktok fs-4"></i> <span>TikTok</span>
+      </a>
+      <a href="#" class="text-danger text-decoration-none d-flex align-items-center gap-1">
+        <i class="bi bi-instagram fs-4"></i> <span>Instagram</span>
+      </a>
+    </div>
+  </footer>
+
+    <script>
+      // Efecto de aparición letra por letra, sin barra parpadeante
+      document.addEventListener("DOMContentLoaded", function() {
+        const saludo = "Hola, soy ";
+        const nombre = " Johann De La Torre";
+        const saludoSpan = document.getElementById("typed-text");
+        const nombreSpan = document.getElementById("typed-name");
+        let i = 0, j = 0;
+
+        function escribirSaludo() {
+          if (i < saludo.length) {
+            saludoSpan.textContent += saludo.charAt(i);
+            i++;
+            setTimeout(escribirSaludo, 90);
+          } else {
+            escribirNombre();
+          }
+        }
+
+        function escribirNombre() {
+          if (j < nombre.length) {
+            nombreSpan.textContent += nombre.charAt(j);
+            j++;
+            setTimeout(escribirNombre, 90);
+          }
+        }
+
+        escribirSaludo();
+      });
+    </script>
+
+</body>
+</html>
